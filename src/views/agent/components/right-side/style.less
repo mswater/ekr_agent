@@ -1,0 +1,95 @@
+@active-color: #4344e7;
+@minor-color: #748095;
+.active-color {
+  color: @active-color;
+}
+.fs16 {
+  font-size: 16px;
+}
+.mr5 {
+  margin-right: 5px;
+}
+ul {
+  margin: 15px 0;
+  li {
+    margin-bottom: 11px;
+    .icon {
+      color: #4555fe;
+      margin-right: 5px;
+      font-size: 16px;
+    }
+    .scroll-style {
+      margin: 18px 20px;
+    }
+    .box-style {
+      // min-height: 75px;
+      background: rgba(255, 255, 255, 0.54);
+      border-radius: 8px;
+      border: 1px solid #9fa3c6;
+      margin-bottom: 9px;
+      padding: 13px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      &:hover {
+        border: 1px solid #4555fe;
+      }
+      &.doc {
+        display: block;
+        a {
+          margin-right: 5px;
+          &:hover {
+            color: @active-color;
+          }
+        }
+        span {
+          margin-right: 5px;
+        }
+      }
+      &.webpage {
+        a:hover {
+          color: @active-color;
+        }
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        span {
+          display: inline-block;
+          text-align: center;
+          border-radius: 2px;
+        }
+        .index {
+          width: 26px;
+          height: 26px;
+          line-height: 26px;
+          background: #e7eaff;
+          margin-right: 17px;
+        }
+      }
+      .resource {
+        color: #7c8697;
+        margin: 5px 0 0;
+        font-size: 14px;
+      }
+      .author,
+      .type {
+        color: @minor-color;
+        margin-bottom: 3px;
+      }
+      .info {
+        color: #333;
+      }
+      .ekr-tag {
+        margin-left: 5px;
+      }
+      .ekr-tag.ekr-tag--small {
+        padding: 0 6px;
+      }
+      .ekr-tag.ekr-tag--small + .ekr-tag {
+        margin-left: 5px;
+      }
+    }
+  }
+}

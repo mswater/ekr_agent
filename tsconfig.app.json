@@ -1,0 +1,24 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.web.json",
+  "include": [
+    "env.d.ts",
+    "src/**/*",
+    "src/**/*.vue",
+    "auto-imports.d.ts",
+    "src/**/*.ts",
+    "src/**/*.json"
+  ],
+  "exclude": ["src/**/__tests__/*"],
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["es2021"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "types": ["vite/client"],
+    // https://www.typescriptlang.org/tsconfig#suppressImplicitAnyIndexErrors
+    // "suppressImplicitAnyIndexErrors": true,
+    "verbatimModuleSyntax": true
+  }
+}

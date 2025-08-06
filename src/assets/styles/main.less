@@ -1,0 +1,326 @@
+@import './base.less';
+@import './var.less';
+
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  overflow: hidden;
+}
+.clearfix:after {
+  clear: both;
+  content: '';
+  display: block;
+}
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.float-left {
+  float: left;
+}
+.float-right {
+  float: right;
+}
+
+.main-content {
+  width: @main-content-width;
+  margin: 0 auto;
+}
+
+.search-right-con {
+  width: 90%;
+  max-width: @main-content-width;
+  margin: 0 auto;
+}
+
+.main-content-md {
+  width: 992px;
+  margin: 0 auto;
+}
+
+.box-container {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #ffffff;
+  background: linear-gradient(0deg, #ffffff 87%, #d6e3fe 100%);
+  box-shadow: 0px 0px 15px 0px rgba(69, 69, 69, 0.1);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.n-tooltip {
+  .n-popover__content {
+    max-width: 900px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  /* chrome滚动条默认显示样式 */
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(144, 147, 153, 0.3);
+    border-radius: 4px;
+    border: none;
+  }
+  /* 鼠标点击滚动条显示样式 */
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #ccc;
+  }
+  /* 滚动条模块大小 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  /* 滚动框背景样式 */
+  ::-webkit-scrollbar-track-piece {
+    border-radius: 0;
+  }
+}
+
+.custom-card .n-card-header .n-card-header__main {
+  font-weight: 600;
+}
+
+// 隐藏树组件过滤时节点的下划线
+.n-tree .n-tree-node.n-tree-node--highlight .n-tree-node-content .n-tree-node-content__text {
+  border-bottom-color: transparent;
+}
+
+@media (max-width: 1420px) {
+  .main-content {
+    width: 1200px;
+  }
+  .n-menu.n-menu--horizontal {
+    .n-menu-item-content {
+      padding: 0 5px;
+      border-bottom: 0;
+    }
+  }
+  .header {
+    .header-right {
+      .header-menu {
+        margin-right: 20px !important;
+      }
+    }
+  }
+  #cnkiLogin {
+    .ecp_top-nav {
+      padding: 0px !important;
+    }
+  }
+  .personal-header {
+    .personal-info {
+      .n-input {
+        margin-right: 16px;
+      }
+    }
+  }
+  .home-page {
+    .read-calendar {
+      .calendar-header {
+        .n-date-picker {
+          width: 120px !important;
+        }
+      }
+      .read-total {
+        padding: 0 20px !important;
+      }
+    }
+  }
+  .analysis-content {
+    .analysis-card {
+      .card-item {
+        padding-right: 15px !important;
+      }
+    }
+  }
+  .pagination {
+    .n-divider {
+      padding: 0 10px !important;
+    }
+  }
+  .n-empty__description {
+    max-width: 630px;
+    & > img {
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 1550px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 1366px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* 缺省国旗图标 */
+@flags: ap, cs, dd, ea, ep, gc, oa, su, wo, yu, zn, bx;
+.for(@flags, @i:1) when (@i <= length(@flags)) {
+  @item: extract(@flags, @i);
+  .fi-@{item} {
+    background-image: url('../images/flags/@{item}.png');
+  }
+  .for(@flags, (@i + 1));
+}
+.for(@flags);
+
+// 删除台湾国旗
+.fi-tw {
+  background-image: unset !important;
+}
+
+.hover-open-num {
+  font:hover {
+    opacity: 0.6;
+  }
+}
+
+// markdown 内容样式调整
+.markdown-content {
+  ul {
+    margin-left: 1.2em;
+    line-height: 0;
+    li {
+      line-height: 24px;
+      list-style: disc !important;
+      color: #333;
+    }
+  }
+  ol {
+    margin-left: 1.2em;
+    line-height: 0;
+    li {
+      line-height: 24px;
+      list-style: decimal !important;
+      color: #333;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: bold;
+    color: #333;
+    padding: 4px 0;
+  }
+  hr {
+    border: 0;
+    margin: 10px 0;
+  }
+
+  pre {
+    border-radius: 10px;
+    color: #fff;
+    background: #181d28;
+    padding: 20px;
+    margin: 15px;
+    overflow: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #333;
+    cursor: default;
+    margin: 20px 0;
+
+    th,
+    td {
+      border: 1px solid #333;
+      padding: 15px;
+    }
+
+    thead {
+      tr {
+        background-color: rgb(250, 250, 252);
+      }
+    }
+
+    tbody {
+      tr {
+        &:hover {
+          background-color: rgb(250, 250, 252);
+        }
+
+        &:nth-child(2n) {
+          background-color: rgb(250, 250, 252);
+        }
+      }
+    }
+  }
+}
+
+.note-co-o {
+  .icon {
+    vertical-align: top;
+    color: #e66b2e;
+    cursor: pointer;
+  }
+
+  &:hover {
+    .icon {
+      opacity: 0.8;
+    }
+  }
+}
+
+.word-note {
+  text-indent: 0 !important;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 2px 10px;
+  word-wrap: break-word;
+  word-break: break-all;
+  font-size: 0.8em !important;
+  color: #154bcc !important;
+  background: #e5eeff !important;
+  box-shadow: 0 0 0 1px #849fe1 !important;
+  border-radius: 15px;
+
+  .note-content {
+    font-size: 12px !important;
+    margin-left: 5px;
+    span {
+      font-size: 12px !important;
+    }
+  }
+}
+
+.note-co-o {
+  .icon {
+    vertical-align: top;
+    color: #e66b2e;
+    cursor: pointer;
+  }
+
+  &:hover {
+    .icon {
+      opacity: 0.8;
+    }
+  }
+}
+
+.note-mark-active {
+  background-color: #b6cffd !important;
+}
+
+.note-manage {
+  color: @primary-color;
+  cursor: pointer;
+}

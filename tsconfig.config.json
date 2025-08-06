@@ -1,0 +1,17 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.node.json",
+  "include": [
+    "vite.config.*",
+    "vitest.config.*",
+    "cypress.config.*",
+    "playwright.config.*",
+    "build/**/*.ts",
+    "auto-imports.d.ts"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["node", "vite/client"],
+    "verbatimModuleSyntax": true,
+    "ignoreDeprecations": "5.0"
+  }
+}

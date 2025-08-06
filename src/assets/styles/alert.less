@@ -1,0 +1,66 @@
+.dialog-style {
+  width: 370px !important;
+  .n-dialog__icon.n-base-icon {
+    .icon {
+      font-size: 22px !important;
+    }
+  }
+  .n-button {
+    padding: 0 20px;
+    height: 32px;
+    &.n-button--warning-type {
+      background-color: @primary-color;
+      --n-border: 1px solid @primary-color !important;
+      &:hover {
+        color: #fff;
+        background-color: #196af1;
+        --n-border-hover: 1px solid #196af1 !important;
+      }
+    }
+    &.n-button--success-type {
+      &:hover {
+        background-color: #196af1;
+        color: #fff;
+      }
+    }
+    &:hover {
+      color: @primary-color;
+      --n-border-hover: 1px solid @primary-color !important;
+    }
+  }
+}
+.n-popconfirm {
+  padding: 20px !important;
+  .n-popconfirm__body {
+    .n-popconfirm__icon {
+      color: #f2a96e;
+    }
+  }
+  .n-popconfirm__action {
+    margin-top: 12px !important;
+    .n-button--default-type {
+      background: #ebecf0 !important;
+      --n-border: 1px solid #ebecf0 !important;
+      --n-border-hover: 1px solid #ebecf0 !important;
+      --n-border-pressed: 1px solid #ebecf0 !important;
+      --n-border-focus: 1px solid #ebecf0 !important;
+      --n-text-color-hover: #333333 !important;
+      --n-text-color-pressed: #333333 !important;
+      --n-text-color-focus: #333333 !important;
+    }
+    .n-button--primary-type {
+      background: #0765e9 !important;
+      --n-border: 1px solid #0765e9 !important;
+      --n-border-hover: 1px solid #0765e9 !important;
+      --n-border-pressed: 1px solid #0765e9 !important;
+      --n-border-focus: 1px solid #0765e9 !important;
+    }
+    .n-button {
+      width: 62px;
+      height: 30px;
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+}
