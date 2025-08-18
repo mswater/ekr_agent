@@ -3,12 +3,12 @@
  * @Author: Xie YiMing
  * @Date: 2025-04-01 19:10:12
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-07-28 11:14:53
+ * @LastEditTime: 2025-08-18 14:20:12
 -->
 <template>
   <div class="right-side">
-    <!-- 灵感探索 -->
-    <div v-if="technologyData.length > 0" class="inspiration-box">
+    <!-- 灵感探索 technologyData.length > 0 -->
+    <div v-if="false" class="inspiration-box">
       <div class="title">
         灵感探索
         <IconArrowMore @click="foldHandle" :class="{ 'is-rotate': isFold }" />

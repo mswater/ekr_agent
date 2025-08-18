@@ -2,7 +2,7 @@
  * @Author: LYM
  * @Date: 2024-07-31 14:54:07
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-07-18 14:56:41
+ * @LastEditTime: 2025-08-18 14:55:48
  * @Description: agent store
  */
 
@@ -65,6 +65,18 @@ export const useAgentStore = defineStore({
         val: '公司分析',
         agentName: '公司分析报告智能体',
         url: '/agent/company',
+      },
+      {
+        code: 'universities_analysis',
+        val: '高校分析',
+        agentName: '高校分析报告智能体',
+        url: '/agent/universities',
+      },
+      {
+        code: 'course_analysis',
+        val: '学科分析',
+        agentName: '学科分析报告智能体',
+        url: '/agent/course',
       },
     ],
     curSessionId: '',

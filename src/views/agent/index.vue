@@ -2,23 +2,11 @@
   <QaOnly v-if="searchKey" :searchKey="searchKey" :activeComponent="activeComponent"></QaOnly>
   <div class="agent-qa" v-else>
     <div class="home-con">
-      <img class="logo" src="@/assets/images/agent/home/logo.png" />
-      <p class="title-intro">问答×分析×报告×监控——科技智能体，一站式解锁创新竞争力！</p>
+      <!-- <img class="logo" src="@/assets/images/agent/home/logo.png" /> -->
+      <p class="title"><img src="@/assets/images/fusion-report/robot.gif" />我是报告小助手~</p>
       <BottomInputModule fromPage="index" @handleSend="handleQaSend" />
       <div class="hot-intro">
-        <h2><img src="@/assets/images/agent/home/hot.png" />热门问答</h2>
-        <ul class="text-list">
-          <li
-            v-for="(item, index) in hotQuestionList"
-            :key="index"
-            @click="handleQaSend(item.question)"
-          >
-            {{ item.question }}
-          </li>
-        </ul>
-      </div>
-      <div class="hot-intro">
-        <h2><img src="@/assets/images/agent/home/hot.png" />热门智能体</h2>
+        <h2><img src="@/assets/images/agent/home/hot.png" />专利</h2>
         <ul class="img-text-list">
           <li @click="goPage('/agent/technicalTracking')">
             <div class="img-box">
@@ -66,6 +54,33 @@
           </li>
         </ul>
       </div>
+      <div class="hot-intro">
+        <h2><img src="@/assets/images/agent/home/hot.png" />学科</h2>
+        <ul class="img-text-list flex-start">
+          <li @click="goPage('/agent/universities')">
+            <div class="img-box">
+              <img src="@/assets/images/agent/home/icon-1.png" />
+              <h3>高校分析</h3>
+            </div>
+            <p>
+              <n-ellipsis style="max-width: 238px" :line-clamp="2">
+                整合人才培养、师资队伍等多维度数据，通过大数据分析与可视化技术，帮助高校精准评估运行状况、优化资源配置、提升管理效率。
+              </n-ellipsis>
+            </p>
+          </li>
+          <li @click="goPage('/agent/course')">
+            <div class="img-box">
+              <img src="@/assets/images/agent/home/icon-2.png" />
+              <h3>学科分析</h3>
+            </div>
+            <p>
+              <n-ellipsis style="max-width: 238px" :line-clamp="2">
+                助力高校精准制定学科建设策略，提升学术竞争力。适用于学科评估、双一流建设、资源分配优化等场景，为高校管理者、学科带头人和教育主管部门提供科学决策依据，推动学科高质量、可持续发展。
+              </n-ellipsis>
+            </p>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -74,26 +89,6 @@
 import BottomInputModule from './components/BottomInputModule.vue'
 import QaOnly from './QaOnly.vue'
 
-const hotQuestionList = ref([
-  {
-    question: '小米汽车和小鹏汽车近5年发布专利情况',
-  },
-  {
-    question: '请帮我生成一份“土壤生态修复”技术的专利全景分析报告',
-  },
-  {
-    question: '请帮我生成一份杭州市机器人产业专利分析报告',
-  },
-  {
-    question: '请帮我生成一份同方威视的专利技术分析报告',
-  },
-  {
-    question: '提升汽车转向性能的技术交底书',
-  },
-  {
-    question: '请帮我生成一份“转向系统”理论研究报告',
-  },
-])
 const searchKey = ref('')
 const activeComponent = ref('')
 const handleQaSend = (inputStr: string, activeSelectComponent?: string) => {
@@ -115,24 +110,25 @@ const goPage = (path: string) => {
 <style scoped lang="less">
 .agent-qa {
   height: calc(100vh - 10px);
-  background: url(/src/assets/images/agent/right-bj-2.png) no-repeat;
-  background-attachment: fixed;
-  background-size: 100% 100%;
-  background-position-x: 60px;
   position: relative;
   .home-con {
     width: 1010px;
     margin: 0 auto;
     padding: 130px 0 75px;
     text-align: center;
-    .logo {
-      display: inline-block;
-    }
-    .title-intro {
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 35px;
-      line-height: 30px;
-      font-size: 18px;
-      color: #4a5d7f;
+      font-size: 38px;
+      color: #0953fd;
+      font-weight: bold;
+      img {
+        width: 100px;
+        margin-right: 20px;
+        margin-bottom: 10px;
+      }
     }
     .hot-intro {
       h2 {
@@ -170,6 +166,7 @@ const goPage = (path: string) => {
         display: flex;
         justify-content: space-between;
         padding: 20px 0;
+
         li {
           position: relative;
           display: flex;
@@ -222,6 +219,12 @@ const goPage = (path: string) => {
           &:hover {
             border: 1px solid #aaa2fd;
             background: linear-gradient(180deg, #f2efff 0%, #ffffff 87%);
+          }
+        }
+        &.flex-start {
+          justify-content: flex-start;
+          li {
+            margin-right: 18px;
           }
         }
       }

@@ -1,8 +1,8 @@
 /*
  * @Author: LYM
  * @Date: 2023-05-11 09:45:06
- * @LastEditors: Chen Fengtao
- * @LastEditTime: 2025-06-27 09:39:47
+ * @LastEditors: Wu Fengmin
+ * @LastEditTime: 2025-08-18 14:50:56
  * @Description: Please set Description
  */
 import type { RouteRecordRaw } from 'vue-router'
@@ -72,6 +72,22 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/views/agent/region/index.vue'),
         meta: {
           title: '区域分析',
+        },
+      },
+      {
+        path: 'universities',
+        name: 'universities-region',
+        component: () => import('@/views/agent/universities/index.vue'),
+        meta: {
+          title: '高校分析',
+        },
+      },
+      {
+        path: 'course',
+        name: 'course-region',
+        component: () => import('@/views/agent/course/index.vue'),
+        meta: {
+          title: '学科分析',
         },
       },
       {

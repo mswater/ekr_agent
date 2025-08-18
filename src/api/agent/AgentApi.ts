@@ -1,8 +1,8 @@
 /*
  * @Author: LYM
  * @Date: 2025-04-02 14:04:48
- * @LastEditors: Chen Fengtao
- * @LastEditTime: 2025-07-22 14:37:44
+ * @LastEditors: Wu Fengmin
+ * @LastEditTime: 2025-08-18 15:25:12
  * @Description: AgentApi
  */
 
@@ -106,7 +106,7 @@ class AgentApi extends BaseAPI {
     return this.get({
       url: `/agent/getTopMessageList/${params.agentType}`,
       params,
-      baseURL: okmsBaseURL,
+      baseURL,
     })
   }
 
@@ -116,7 +116,7 @@ class AgentApi extends BaseAPI {
       url: '/agent/addTopMessage',
       data,
       headers: this.headers,
-      baseURL: okmsBaseURL,
+      baseURL,
     })
   }
   // 删除置顶消息
@@ -124,7 +124,7 @@ class AgentApi extends BaseAPI {
     return this.post({
       url: `/agent/delTopMessage/${params.id}`,
       params,
-      baseURL: okmsBaseURL,
+      baseURL,
     })
   }
   // 更新用户历史会话标题
@@ -157,16 +157,16 @@ class AgentApi extends BaseAPI {
   // 专利报告列表
   getReportList(data: IGetListReportParams) {
     return this.post({
-      url: '/report/listReport ',
+      url: '/report/listReport',
       data,
-      baseURL: kcBaseURL,
+      baseURL,
     })
   }
 
   // 我的报告-修改报告标题
   editReportTitle(params: { data: IEditAllReportParams }) {
     return this.upload({
-      baseURL: kcBaseURL,
+      baseURL,
       url: '/report/saveReport',
       params,
     })
@@ -177,7 +177,7 @@ class AgentApi extends BaseAPI {
     return this.post({
       url: '/report/delReport',
       data,
-      baseURL: kcBaseURL,
+      baseURL,
     })
   }
 
@@ -186,7 +186,7 @@ class AgentApi extends BaseAPI {
     return this.get({
       url: '/home/getSysConfigList',
       params,
-      baseURL: okmsBaseURL,
+      baseURL,
     })
   }
 

@@ -2,24 +2,27 @@
  * @Description: 底部输入模块
  * @Author: Wu Fengmin
  * @Date: 2024-11-26 16:27:52
- * @LastEditors: Xie YiMing
- * @LastEditTime: 2025-06-27 14:56:11
+ * @LastEditors: Wu Fengmin
+ * @LastEditTime: 2025-08-18 17:21:38
 -->
 <template>
   <div class="outer-box">
-    <!-- 暂时隐藏 -->
-    <!-- <div v-if="props.showTopBtn" class="btn-box">
-      <n-button class="active"><IconAIRobot></IconAIRobot>科创问答</n-button>
-      <n-button><IconAiSearch></IconAiSearch>智能检索</n-button>
-      <n-button><IconSearchDot></IconSearchDot>简单检索</n-button>
-    </div> -->
+    <div class="radio-box" v-if="props.fromPage === 'index'">
+      <n-radio-group v-model:value="activeSelectComponent" name="radiogroup">
+        <n-space>
+          <n-radio v-for="(item, index) in agentStore.atSelectData" :key="index" :value="item.code">
+            {{ item.val }}
+          </n-radio>
+        </n-space>
+      </n-radio-group>
+    </div>
     <div class="bottom-input border-active">
       <div class="inner-box">
         <div class="input-box">
           <div class="input-detail">
             <n-scrollbar style="height: 100%">
               <div class="analog-input" id="inputBox">
-                <n-popover
+                <!-- <n-popover
                   :show="showAtResource"
                   trigger="manual"
                   placement="top-start"
@@ -31,7 +34,7 @@
                     <n-input
                       ref="inputRef"
                       type="textarea"
-                      placeholder="请输入您想了解的内容，或输入@调用智能体。"
+                      placeholder="请输入您想了解的内容。"
                       v-model:value="defaultInputVal"
                       @blur="handleInputBlur"
                       @focus="activeInputBox = true"
@@ -40,7 +43,16 @@
                     ></n-input>
                   </template>
                   <AtSelect :atSelectData="agentStore.atSelectData" @handleAt="handleAt" />
-                </n-popover>
+                </n-popover> -->
+                <n-input
+                  ref="inputRef"
+                  type="textarea"
+                  placeholder="请输入您想了解的内容。"
+                  @blur="handleInputBlur"
+                  v-model:value="defaultInputVal"
+                  @focus="activeInputBox = true"
+                  @keydown.enter.prevent="handleSend()"
+                ></n-input>
               </div>
             </n-scrollbar>
           </div>
@@ -112,7 +124,6 @@ import { gMessageWarning } from '@/plugins/naiveMessage'
 import { NTooltip, type SelectOption } from 'naive-ui'
 import { useAiAskStore } from '@/stores/fusion-report/ai-ask-store'
 import ReportApi from '@/api/report/ReportApi'
-import AtSelect from './AtSelect.vue'
 import { useAgentStore } from '@/stores/agent/index'
 
 const agentStore = useAgentStore()
@@ -148,17 +159,12 @@ const props = defineProps({
     default: '',
   },
 })
-const showAtResource = ref(false)
 const askSourceOptions = ref([])
 const activeInputBox = ref(false)
 const defaultInputVal = ref('')
-const atCode = ref('')
 const inputRef = ref()
-const deepActive = ref(true)
-const netActive = ref(true)
-const academicActive = ref(true)
 // netActive.value = path === '/agent/theoretical-panorama' ? true : false
-const activeSelectComponent = ref('')
+const activeSelectComponent = ref('competitive_analysis')
 // 下拉框显示提示
 const renderAskSourceOptions = computed(() => {
   return ({ node, option }: { node: VNode; option: SelectOption }) => {
@@ -171,36 +177,8 @@ const renderAskSourceOptions = computed(() => {
 
 const handleInputBlur = () => {
   activeInputBox.value = false
-  showAtResource.value = false
 }
-// 默认输入框输入事件
-const handleInput = () => {
-  // 仅在index页面时，才会显示@操作
-  if (props.fromPage === 'index') {
-    if (defaultInputVal.value) {
-      const lastAt = defaultInputVal.value.lastIndexOf('@')
-      if (lastAt !== -1 && !atCode.value) {
-        showAtResource.value = true
-      }
-      if (lastAt === -1) {
-        showAtResource.value = false
-        atCode.value = ''
-        activeSelectComponent.value = ''
-      }
-    } else {
-      showAtResource.value = false
-      atCode.value = ''
-      activeSelectComponent.value = ''
-    }
-  }
-}
-const handleAt = (options: any) => {
-  showAtResource.value = false
-  defaultInputVal.value = defaultInputVal.value + options.val + ' '
-  atCode.value = '@' + options.val + ' '
-  activeSelectComponent.value = options.code
-  inputRef.value.focus()
-}
+
 // 清空输入框  flag为true时，清空store中的数据；为false时，不清空
 const clearInput = () => {
   defaultInputVal.value = ''
@@ -209,19 +187,17 @@ const clearInput = () => {
 
 // 发送问题
 const handleSend = () => {
-  if (showAtResource.value) return
-  const input = defaultInputVal.value.replace(atCode.value, '')
-  if (input.trim() === '') {
+  if (defaultInputVal.value.trim() === '') {
     gMessageWarning({ content: '请输入内容' })
     return
-  } else if (input.trim().length > 2000) {
+  } else if (defaultInputVal.value.trim().length > 2000) {
     gMessageWarning({ content: '输入内容不能超过2000字' })
     return
   }
   if (props.fromPage === 'index') {
-    emits('handleSend', input, activeSelectComponent.value)
+    emits('handleSend', defaultInputVal.value, activeSelectComponent.value)
   } else {
-    emits('handleSend', input)
+    emits('handleSend', defaultInputVal.value)
   }
 
   clearInput()
@@ -262,6 +238,12 @@ defineExpose({
   position: relative;
   padding: 45px 0 30px;
   text-align: left;
+  .radio-box {
+    padding-bottom: 10px;
+    :deep(.n-radio) {
+      --n-font-size: 16px !important;
+    }
+  }
   .bottom-input {
     position: relative;
     border-radius: 10px;

@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Wu Fengmin
  * @Date: 2025-06-26 10:19:26
- * @LastEditors: Chen Fengtao
- * @LastEditTime: 2025-06-27 13:51:59
+ * @LastEditors: Wu Fengmin
+ * @LastEditTime: 2025-08-18 11:01:54
 -->
 <template>
   <div class="main-view">
@@ -51,6 +51,10 @@ watch(
   }
   .container-radius {
     border-radius: 10px;
+    background: url(/src/assets/images/agent/right-bj-2.png) no-repeat;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    background-position-x: 60px;
   }
 }
 .layout-container {

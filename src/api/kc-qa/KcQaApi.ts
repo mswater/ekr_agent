@@ -2,7 +2,7 @@
  * @Author: LYM
  * @Date: 2023-09-04 19:18:26
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-03-18 10:02:58
+ * @LastEditTime: 2025-08-18 16:15:05
  * @Description: 科创问答 api
  */
 import BaseAPI from '@/utils/http/BaseAPI'
@@ -14,6 +14,7 @@ import type {
   ISaveArticleAQList,
   IFolderFileParams,
 } from './types'
+const baseURL = import.meta.env.VITE_BASE_URL
 const kcBaseURL = import.meta.env.VITE_KC_BASE_URL
 const gptBaseURL = import.meta.env.VITE_GPT_BASE_URL
 class KcQaApi extends BaseAPI {
@@ -24,7 +25,7 @@ class KcQaApi extends BaseAPI {
   getPresetQuestionList(data: { sourceType?: string; typeList?: string }) {
     return this.post({
       url: '/qa/listPresetQuestion',
-      baseURL: kcBaseURL,
+      baseURL,
       data,
     })
   }
@@ -33,7 +34,7 @@ class KcQaApi extends BaseAPI {
   saveHistoryQuestion(data: ISaveHistoryQuestion) {
     return this.post({
       url: '/qa/saveQuestion',
-      baseURL: kcBaseURL,
+      baseURL,
       data,
       headers: this.headers,
     })
@@ -43,7 +44,7 @@ class KcQaApi extends BaseAPI {
   getHistoryRecodeList(data: IGetHistoryRecode) {
     return this.post({
       url: '/qa/listQuestionHistory',
-      baseURL: kcBaseURL,
+      baseURL,
       data,
     })
   }
@@ -52,7 +53,7 @@ class KcQaApi extends BaseAPI {
   getListQuestionHistoryBySessionId(data: { sessionId: string }) {
     return this.post({
       url: '/qa/listQuestionHistoryBySessionId',
-      baseURL: kcBaseURL,
+      baseURL,
       data,
       headers: this.headers,
     })
@@ -77,7 +78,7 @@ class KcQaApi extends BaseAPI {
   createSessionId() {
     return this.post({
       url: '/qa/getNewSessionID',
-      baseURL: kcBaseURL,
+      baseURL,
     })
   }
 
@@ -404,7 +405,7 @@ class KcQaApi extends BaseAPI {
   updateQuestion(data: { sessionId: string; likeType: number; likeDetails: string }) {
     return this.post({
       url: '/qa/updateQuestion',
-      baseURL: kcBaseURL,
+      baseURL,
       data,
       headers: this.headers,
     })

@@ -3,7 +3,7 @@
  * @Author: liqingying
  * @Date: 2025-04-01 19:39:52
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-07-25 16:33:08
+ * @LastEditTime: 2025-08-18 14:42:41
 -->
 <template>
   <div class="qa-content">
@@ -76,22 +76,6 @@
                         item?.toolbarRef && item?.toolbarRef?.isFullscreenFlag ? 'scroll' : 'unset',
                     }"
                   >
-                    <div style="padding: 0 20px">
-                      <AnswerTopToolbar
-                        v-if="state.chatStatus === 'finish' && item.isReport"
-                        :answer-data="item"
-                        :full-screen-ref="item.contentRef"
-                        :agent-type="agentType"
-                        :ref="(el: any) => (item.toolbarRef = el)"
-                        @on-edit-report="(editUrl: string) => {
-                        onEditReport(editUrl, item)
-                        }"
-                        @close-report="(val: boolean) => {
-                        item.isClose = val
-                      }"
-                        @on-fullscreen="handleFullScreen(item)"
-                      ></AnswerTopToolbar>
-                    </div>
                     <n-scrollbar ref="aScrollbar" style="height: calc(100% - 40px)">
                       <div style="padding: 0 20px">
                         <!-- 调用接口展示 -->
@@ -243,6 +227,22 @@
                         </div>
                       </div>
                     </n-scrollbar>
+                    <div style="padding: 10px 20px 0">
+                      <AnswerTopToolbar
+                        v-if="state.chatStatus === 'finish' && item.isReport"
+                        :answer-data="item"
+                        :full-screen-ref="item.contentRef"
+                        :agent-type="agentType"
+                        :ref="(el: any) => (item.toolbarRef = el)"
+                        @on-edit-report="(editUrl: string) => {
+                        onEditReport(editUrl, item)
+                        }"
+                        @close-report="(val: boolean) => {
+                        item.isClose = val
+                      }"
+                        @on-fullscreen="handleFullScreen(item)"
+                      ></AnswerTopToolbar>
+                    </div>
                     <div class="open-btn" v-if="item.isClose">
                       <n-button
                         text

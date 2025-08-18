@@ -3,7 +3,7 @@
  * @Author: Chen Fengtao
  * @Date: 2025-05-12 10:13:04
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-06-25 15:06:27
+ * @LastEditTime: 2025-08-18 14:40:47
 -->
 <template>
   <div class="answer-top-toolbar">
@@ -27,14 +27,14 @@
             <span>下载</span>
           </n-tooltip>
         </n-dropdown>
-        <!-- <n-tooltip placement="top" trigger="hover">
+        <n-tooltip placement="top" trigger="hover">
           <template #trigger>
             <n-button strong secondary circle type="info" size="small" @click="handleEditReport">
               <IconEditLine></IconEditLine>
             </n-button>
           </template>
           <span>编辑</span>
-        </n-tooltip> -->
+        </n-tooltip>
         <n-tooltip placement="top" trigger="hover">
           <template #trigger>
             <n-button
@@ -56,7 +56,7 @@
 </template>
 
 <script lang="ts" setup>
-import { IconArrowMore, IconDownload, IconFullScreenLine } from '@/icons'
+import { IconArrowMore, IconDownload, IconFullScreenLine, IconEditLine } from '@/icons'
 import { useAgentStore } from '@/stores/agent/index'
 import { useFullscreen } from '@vueuse/core'
 // import { useDownReportForAgent } from '../hooks/useEditReport'
@@ -120,23 +120,24 @@ const handleToggleFullscreen = () => {
 }
 
 // 编辑报告
-/* const handleEditReport = async () => {
-  if (props.editUrl) {
-    window.open(props.editUrl, '_blank')
-    return
-  }
+const handleEditReport = async () => {
+  console.log('跳走-编辑页面')
+  // if (props.editUrl) {
+  //   window.open(props.editUrl, '_blank')
+  //   return
+  // }
 
-  const data = formatAnswerList(props.answerList)
+  // const data = formatAnswerList(props.answerList)
 
-  const { success, message, editUrl } = await useEditReportForAgent(data)
-  if (success) {
-    // Handle success case
-    emit('on-edit-report', editUrl)
-  } else {
-    // Handle error case
-    console.error(message)
-  }
-} */
+  // const { success, message, editUrl } = await useEditReportForAgent(data)
+  // if (success) {
+  //   // Handle success case
+  //   emit('on-edit-report', editUrl)
+  // } else {
+  //   // Handle error case
+  //   console.error(message)
+  // }
+}
 
 const agentName = computed(() => {
   return agentStore.atSelectData.find((item: any) => item.code === props.agentType)?.agentName

@@ -3,16 +3,10 @@
  * @Author: Chen Fengtao
  * @Date: 2025-04-01 17:50:03
  * @LastEditors: Wu Fengmin
- * @LastEditTime: 2025-07-22 09:13:34
+ * @LastEditTime: 2025-08-18 14:49:04
 -->
 <template>
   <div class="report-agent">
-    <!-- <LeftSide
-      ref="leftSideRef"
-      :agent-type="agentStore.atSelectData[1].code"
-      :agent-name="agentStore.atSelectData[1].agentName"
-      @get-history="getHistory"
-    ></LeftSide> -->
     <div :class="[{ 'hide-right': !isShow }, { 'show-left': isShowLeft && isShow }, 'left-side']">
       <QaContent
         ref="qaContentRef"
